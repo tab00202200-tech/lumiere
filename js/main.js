@@ -157,7 +157,7 @@ function setActiveLink() {
   const aboutTop = document.getElementById('about').offsetTop;
   const menuTop = document.getElementById('our-menu').offsetTop;
   const contactTop = document.getElementById('contact').offsetTop;
-  const current = line >= contactTop ? '#contact' : line >= aboutTop ? '#about' : line >= menuTop ? '#our-menu' : '#home';
+  const current = line >= contactTop ? '#contact' : line >= menuTop ? '#our-menu' : line >= aboutTop ? '#about' : '#home';
   
   navLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === current));
 }
@@ -166,23 +166,6 @@ setActiveLink();
 
 
 
-// ---------- Reveal on scroll ----------
-window.addEventListener('DOMContentLoaded', () => {
-  if (!('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      io.unobserve(entry.target);
-    });
-  }, { threshold: 0.15 });
-
-      document.querySelectorAll('.menu__title, .menu__sub, .filters, .card, .about__arch, .about__content > *, .contact__cake, .contact__head > *, .contact__info, .contact__form').forEach((el, i) => {
-    el.classList.add('reveal');
-    el.style.setProperty('--delay', `${(i % 3) * 0.12}s`);
-    io.observe(el);
-  });
-});
 
 // ---------- Fade the cards in when the filter changes ----------
 document.getElementById('filters').addEventListener('click', e => {
